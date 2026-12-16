@@ -8,7 +8,7 @@ def home():
     return """
     <h1>GitHub Practice - Project 2</h1>
     <p>Python Flask Application is running!</p>
-    <p>Hosting 2 - Version 1</p>
+    <p>Hosting 2 - Feature Version 2</p>
     """
 
 if __name__ == "__main__":
