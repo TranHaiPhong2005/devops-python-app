@@ -27,11 +27,15 @@ jobs:
           pip install -r requirements.txt
 
       - name: Check Python syntax
-        run: |
-          python -m compileall -q app.py
+        run: python -m compileall -q app.py
 
       - name: Deploy to Render
+        env:
+          deploy_url: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
-          curl --fail --silent --show-error \
-            --request POST \
-            "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+          if [ -z "$deploy_url" ]; then
+            echo "ERROR: RENDER_DEPLOY_HOOK_URL secret is empty or unavailable."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error "$deploy_url"
